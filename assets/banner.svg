@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1022"/>
+      <stop offset="1" stop-color="#17203f"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.05"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6b7cc4"/>
+    </marker>
+    <style>
+      .pill { fill: #1e2850; stroke: #3a4a8c; stroke-width: 1.5; }
+      .step { fill: #e8ecff; font-size: 15px; font-weight: 600; }
+      .sub  { fill: #8f9cd6; font-size: 12px; }
+      .card { fill: #121a36; stroke-width: 1.5; }
+      .num  { font-size: 40px; font-weight: 800; }
+      .lbl  { fill: #e8ecff; font-size: 15px; font-weight: 600; }
+      .note { fill: #8f9cd6; font-size: 12.5px; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="460" fill="url(#bg)"/>
+  <rect width="1280" height="460" fill="url(#dots)"/>
+
+  <!-- tiêu đề -->
+  <text x="56" y="78" fill="#ffffff" font-size="44" font-weight="800">claude-code-toolkit</text>
+  <text x="58" y="112" fill="#a9b8ff" font-size="20">Ship tickets end-to-end with Claude Code — on about half of a Pro weekly quota.</text>
+
+  <!-- quy trình -->
+  <g transform="translate(56,150)">
+    <g>
+      <rect class="pill" x="0" y="0" width="150" height="64" rx="14"/>
+      <text class="step" x="75" y="28" text-anchor="middle">Ticket + SRS</text>
+      <text class="sub" x="75" y="48" text-anchor="middle">/task PROJ-123</text>
+    </g>
+    <line x1="152" y1="32" x2="182" y2="32" stroke="#6b7cc4" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(186,0)">
+      <rect class="pill" x="0" y="0" width="150" height="64" rx="14"/>
+      <text class="step" x="75" y="28" text-anchor="middle">Plan + intake</text>
+      <text class="sub" x="75" y="48" text-anchor="middle">notes.md, questions</text>
+    </g>
+    <line x1="338" y1="32" x2="368" y2="32" stroke="#6b7cc4" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(372,0)">
+      <rect class="pill" x="0" y="0" width="160" height="64" rx="14"/>
+      <text class="step" x="80" y="28" text-anchor="middle">Code + CI lint</text>
+      <text class="sub" x="80" y="48" text-anchor="middle">Graphify · safe-run</text>
+    </g>
+    <line x1="534" y1="32" x2="564" y2="32" stroke="#6b7cc4" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(568,0)">
+      <rect class="pill" x="0" y="0" width="168" height="64" rx="14"/>
+      <text class="step" x="84" y="28" text-anchor="middle">Auto-run services</text>
+      <text class="sub" x="84" y="48" text-anchor="middle">types in your terminal</text>
+    </g>
+    <line x1="738" y1="32" x2="768" y2="32" stroke="#6b7cc4" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(772,0)">
+      <rect class="pill" x="0" y="0" width="168" height="64" rx="14"/>
+      <text class="step" x="84" y="28" text-anchor="middle">UI test, real Chrome</text>
+      <text class="sub" x="84" y="48" text-anchor="middle">Playwright · log-grep</text>
+    </g>
+    <line x1="942" y1="32" x2="972" y2="32" stroke="#6b7cc4" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(976,0)">
+      <rect class="pill" x="0" y="0" width="192" height="64" rx="14" style="fill:#25305e;stroke:#7f8fe0"/>
+      <text class="step" x="96" y="28" text-anchor="middle">Review → PR → QA</text>
+      <text class="sub" x="96" y="48" text-anchor="middle">asks before commit / push</text>
+    </g>
+  </g>
+
+  <!-- số liệu -->
+  <g transform="translate(56,262)">
+    <g>
+      <rect class="card" x="0" y="0" width="276" height="140" rx="16" stroke="#34d399"/>
+      <text class="num" x="22" y="58" fill="#34d399">82.9%</text>
+      <text class="lbl" x="22" y="88">tokens saved by rtk</text>
+      <text class="note" x="22" y="112">50.3M tokens over 16k commands</text>
+    </g>
+    <g transform="translate(298,0)">
+      <rect class="card" x="0" y="0" width="276" height="140" rx="16" stroke="#60a5fa"/>
+      <text class="num" x="22" y="58" fill="#60a5fa">−11%</text>
+      <text class="lbl" x="22" y="88">code search via Graphify</text>
+      <text class="note" x="22" y="112">vs plain grep · 18/18 answers correct</text>
+    </g>
+    <g transform="translate(596,0)">
+      <rect class="card" x="0" y="0" width="276" height="140" rx="16" stroke="#f59e0b"/>
+      <text class="num" x="22" y="58" fill="#f59e0b">~10 lines</text>
+      <text class="lbl" x="22" y="88">typical log read, not the file</text>
+      <text class="note" x="22" y="112">run-logged.sh → log-grep.sh</text>
+    </g>
+    <g transform="translate(894,0)">
+      <rect class="card" x="0" y="0" width="274" height="140" rx="16" stroke="#f472b6"/>
+      <text class="num" x="22" y="58" fill="#f472b6">~50%</text>
+      <text class="lbl" x="22" y="88">of a Pro weekly quota</text>
+      <text class="note" x="22" y="112">full-time on a multi-repo project</text>
+    </g>
+  </g>
+
+  <text x="56" y="436" fill="#6b7aa8" font-size="12">Measured on the author's machine: rtk gain (2026-12-11), Graphify token benchmark (2026-12-08), weekly usage in real daily work.</text>
+</svg>

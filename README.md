@@ -1,5 +1,7 @@
 # claude-code-toolkit
 
+![claude-code-toolkit: quy trình làm ticket và số token tiết kiệm được](assets/banner.svg)
+
 Bộ luật, skill và script giúp **Claude Code** làm việc như một dev cẩn thận: trả lời ngắn, tiết kiệm token, làm ticket theo quy trình,
 lint đúng như CI trước khi push, không bao giờ làm lộ secret, test trên trình duyệt thật — cài được ở mọi máy, mọi dự án.
 
