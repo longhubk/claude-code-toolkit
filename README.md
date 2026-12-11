@@ -7,6 +7,10 @@
 Rules, skills and scripts that make **Claude Code** work like a careful developer: short answers, low token usage, a repeatable ticket
 workflow, lint exactly like CI before pushing, never leaking secrets, testing in a real browser — installable on any machine, for any project.
 
+> 💡 **One place for everything that works.** Your best rules, skills and scripts live in this one repo — every machine and project
+> links to it, so you **edit once, commit, and every setup gets it** (`git pull` to update). Got an improvement?
+> **Fork it, commit, and open a pull request** — contributions are welcome.
+
 > The rules and skills themselves are written in Vietnamese (the author's language). Claude reads them fine and **replies in the language
 > you pick at install time** — English, Vietnamese, or anything you type. MIT licensed.
 

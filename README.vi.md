@@ -7,6 +7,9 @@
 Bộ luật, skill và script giúp **Claude Code** làm việc như một dev cẩn thận: trả lời ngắn, tiết kiệm token, làm ticket theo quy trình,
 lint đúng như CI trước khi push, không bao giờ làm lộ secret, test trên trình duyệt thật — cài được ở mọi máy, mọi dự án.
 
+> 💡 **Tinh tuý gom về một chỗ.** Luật, skill, script tốt nhất nằm chung trong repo này — mọi máy, mọi dự án chỉ link tới đây, nên
+> **sửa một lần, commit, mọi nơi cùng nhận** (`git pull` là cập nhật). Có cải tiến? **Fork, commit rồi mở pull request** — rất hoan nghênh đóng góp.
+
 > **English:** rules, skills and helper scripts for Claude Code — concise output, a `/task` ticket workflow, CI-exact lint before push,
 > secret safety, real-browser UI testing, token-saving tools. Run `./install.sh`, tick what you want, **pick your reply language**
 > (Vietnamese, English, or type any language), done. `./install.sh --uninstall` reverts everything.
