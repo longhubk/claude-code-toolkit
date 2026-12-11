@@ -24,7 +24,7 @@ lint đúng như CI trước khi push, không bao giờ làm lộ secret, test t
 | **rtk** nén output lệnh | **82,9%** token ít hơn — tiết kiệm 50,3 triệu token qua 16.113 lệnh | `rtk gain`, 2 tháng làm việc hằng ngày |
 | **Graphify** + luật tra code của toolkit | đúng **18/18** (không graph: 17/18), **−26%** token, **−11%** tiền, 7 lượt thay vì 10 | 15 phiên chạy không giao diện trên codebase NestJS 1,9 nghìn file |
 | Luật gốc của Graphify (để so) | −50% token nhưng chỉ đúng 15,5/18 — đọc lướt nên sót | cùng benchmark |
-| Quota tuần | **~50%** gói Claude Code Pro, làm toàn thời gian trên dự án nhiều repo | trải nghiệm của tác giả |
+| Giới hạn tuần | **63%** gói Claude Pro sau cả tuần làm việc với **Opus 5.5 (effort medium–high)**, dự án nhiều repo — [ảnh chụp](assets/weekly-usage.png) | bảng Usage của Claude, 1 ngày trước khi reset |
 
 Cách đo, bảng từng lượt và giới hạn: **[docs/benchmarks.md](docs/benchmarks.md)** (tiếng Anh).
 

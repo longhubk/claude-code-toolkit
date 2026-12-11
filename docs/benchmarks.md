@@ -75,8 +75,12 @@ Tokens saved:      50.3M (82.9%)
 The biggest wins are test runners and compilers (97–100%: only failures are kept) and large greps.
 Run `rtk gain` on your own machine to see your numbers.
 
-## 3. Weekly quota (~50% of Claude Code Pro)
+## 3. Weekly limit — 63% of Claude Pro after a full work week (2026-12-11)
 
-Not a controlled benchmark: the author's own observation of weekly usage while working full-time with this toolkit on a
-multi-repo project (backend + several frontends) — ticket workflow, local services, UI tests and reviews included.
-Your mileage depends on the project and how much Claude reads.
+![Claude usage panel: Session 61%, Weekly 63%, resets Sat Dec 12](../assets/weekly-usage.png)
+
+Claude's own usage panel, captured one day before the weekly reset. The week covered full-time work with **Claude Opus 5.5
+(effort medium to high)** on a multi-repo project (a backend + several frontends): `/task` tickets end-to-end, local services
+started by Claude, real-browser UI tests, reviews — plus building this toolkit itself.
+
+Not a controlled benchmark — one person's week. Your usage depends on the project and how much Claude reads.

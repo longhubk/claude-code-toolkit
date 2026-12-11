@@ -26,7 +26,7 @@
 
   <!-- tiêu đề -->
   <text x="56" y="78" fill="#ffffff" font-size="44" font-weight="800">claude-code-toolkit</text>
-  <text x="58" y="112" fill="#a9b8ff" font-size="20">Ship tickets end-to-end with Claude Code — on about half of a Pro weekly quota.</text>
+  <text x="58" y="112" fill="#a9b8ff" font-size="20">A full work week on Opus 5.5 with Claude Pro — only 63% of the weekly limit used.</text>
 
   <!-- quy trình -->
   <g transform="translate(56,150)">
@@ -89,11 +89,11 @@
     </g>
     <g transform="translate(894,0)">
       <rect class="card" x="0" y="0" width="274" height="140" rx="16" stroke="#f472b6"/>
-      <text class="num" x="22" y="58" fill="#f472b6">~50%</text>
-      <text class="lbl" x="22" y="88">of a Pro weekly quota</text>
-      <text class="note" x="22" y="112">full-time on a multi-repo project</text>
+      <text class="num" x="22" y="58" fill="#f472b6">63%</text>
+      <text class="lbl" x="22" y="88">of Pro weekly limit, full week</text>
+      <text class="note" x="22" y="112">Opus 5.5 medium–high · multi-repo</text>
     </g>
   </g>
 
-  <text x="56" y="436" fill="#6b7aa8" font-size="12">Measured on the author's machine: rtk gain (2026-12-11), Graphify token benchmark (2026-12-08), weekly usage in real daily work.</text>
+  <text x="56" y="436" fill="#6b7aa8" font-size="12">Measured on the author's machine: rtk gain (2026-12-11), Graphify token benchmark (2026-12-08), Claude usage panel (2026-12-11, 1 day before reset).</text>
 </svg>

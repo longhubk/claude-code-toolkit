@@ -23,7 +23,7 @@ workflow, lint exactly like CI before pushing, never leaking secrets, testing in
 | **rtk** output compression | **82.9%** fewer tokens — 50.3M saved over 16,113 commands | `rtk gain`, 2 months of daily work |
 | **Graphify** + toolkit search rule | **18/18** correct (vs 17/18 without a graph), **−26%** tokens, **−11%** cost, 7 turns instead of 10 | 15 headless sessions on a 1.9k-file NestJS codebase |
 | Graphify's stock rule (for comparison) | −50% tokens but only 15.5/18 — skims and misses details | same benchmark |
-| Weekly quota | **~50%** of Claude Code Pro, working full-time on a multi-repo project | author's observation |
+| Weekly limit | **63%** of Claude Pro after a full work week on **Opus 5.5 (medium–high effort)**, multi-repo project — [screenshot](assets/weekly-usage.png) | Claude usage panel, 1 day before reset |
 
 Full method, per-run tables and limits: **[docs/benchmarks.md](docs/benchmarks.md)**.
 
