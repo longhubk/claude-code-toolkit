@@ -10,6 +10,7 @@
 #   ./install.sh --uninstall --project <dir>
 #   ./install.sh --list               liệt kê thành phần
 #   ./install.sh --dry-run ...        chỉ in sẽ làm gì
+#   ./install.sh --version            in phiên bản
 #   ./install.sh --dev                bật hook chặn từ cấm (pre-commit, commit-msg, pre-push) cho bản clone này
 set -euo pipefail
 
@@ -49,7 +50,8 @@ while [ $# -gt 0 ]; do
     --uninstall) MODE=uninstall ;;
     --list) MODE=list ;;
     --dev) MODE=dev ;;
-    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
+    --version) cat "$REPO/VERSION"; exit 0 ;;
+    -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
     *) echo "tham số lạ: $1" >&2; exit 2 ;;
   esac
   shift
@@ -151,10 +153,23 @@ check_deps() {
   need jq || { say "Cần jq để chạy install.sh."; exit 1; }
 }
 
+platform_check() { # v0.1 chỉ hỗ trợ Ubuntu (Linux, X11) — hệ khác vẫn cài được luật / skill, nhưng script có thể không chạy
+  local os; os=$(uname -s)
+  if [ "$os" != Linux ]; then
+    say "⚠  $os chưa được hỗ trợ ở v$(cat "$REPO/VERSION") (chỉ Ubuntu). Luật + skill vẫn dùng được; safe-run.sh (systemd), ui.sh (xdotool) sẽ không chạy."
+  elif ! grep -qi ubuntu /etc/os-release 2>/dev/null; then
+    say "⚠  Chưa kiểm trên distro này (đã kiểm: Ubuntu 20.04). Nếu lỗi, mở issue kèm output."
+  fi
+  if [ "$os" = Linux ] && [ "${XDG_SESSION_TYPE:-x11}" != x11 ]; then
+    say "⚠  Phiên đồ hoạ là ${XDG_SESSION_TYPE} — ui.sh / ui-pw.mjs fallback cần X11 (đăng nhập bằng \"Ubuntu on Xorg\")."
+  fi
+  return 0
+}
+
 # ---------- cài / gỡ toàn máy ----------
 install_global() {
   local sel; sel=$(pick); [ -n "${sel// /}" ] || { say "Không chọn gì."; exit 0; }
-  say "Cài: $sel"; check_deps "$sel"
+  say "claude-code-toolkit v$(cat "$REPO/VERSION") · cài: $sel"; platform_check; check_deps "$sel"
   [ -f "$MAN" ] && { say "Đã cài trước đó → gỡ bản cũ trước."; uninstall_global quiet; }
   [ "$DRY" = 1 ] && say "(dry-run: chỉ in, không ghi gì)"
   [ "$DRY" = 1 ] || { mkdir -p "$CL"; : >"$MAN"; }

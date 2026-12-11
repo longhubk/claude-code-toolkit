@@ -21,11 +21,25 @@ workflow, lint exactly like CI before pushing, never leaking secrets, testing in
 
 Full method, per-run tables and limits: **[docs/benchmarks.md](docs/benchmarks.md)**.
 
-**Contents:** [Quick start](#quick-start) · [New project workspace](#set-up-a-workspace-for-a-new-project) · [Service scripts + logs](#run-services-and-keep-logs) ·
+**Contents:** [Platform support](#platform-support) · [Quick start](#quick-start) · [New project workspace](#set-up-a-workspace-for-a-new-project) · [Service scripts + logs](#run-services-and-keep-logs) ·
 [Task workflow](#the-task-workflow) · [Cheat sheet](#cheat-sheet) · [Rules, skills, memory](#rules-skills-memory--what-goes-where) ·
 [Leak protection](#leak-protection-for-contributors) · [Benchmarks](docs/benchmarks.md)
 
 ---
+
+## Platform support
+
+**v0.1 supports Ubuntu only** — tested on **Ubuntu 20.04 LTS, X11 session** (bash 5, jq, whiptail).
+
+| Platform | Status |
+|---|---|
+| Ubuntu (X11) | ✅ supported and tested |
+| Other Linux distros | ⚠️ likely works, untested — please open an issue with the output |
+| Ubuntu on Wayland | ⚠️ rules, skills and most scripts work; the UI fallback (`ui.sh`, xdotool) needs X11 ("Ubuntu on Xorg" at login) |
+| macOS | ⏳ planned — rules and skills already work; `safe-run.sh` (systemd) and `ui.sh` (xdotool) need macOS equivalents |
+| Windows (WSL) | ⏳ planned |
+
+`./install.sh --version` prints the installed version; the installer warns when it runs on an untested platform.
 
 ## Quick start
 

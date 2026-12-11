@@ -23,11 +23,25 @@ lint đúng như CI trước khi push, không bao giờ làm lộ secret, test t
 
 Cách đo, bảng từng lượt và giới hạn: **[docs/benchmarks.md](docs/benchmarks.md)** (tiếng Anh).
 
-**Mục lục:** [Cài nhanh](#cài-nhanh) · [Dựng workspace dự án mới](#dựng-workspace-cho-dự-án-mới) · [Script chạy service + log](#chạy-service-và-ghi-log) ·
+**Mục lục:** [Hệ điều hành](#hệ-điều-hành-hỗ-trợ) · [Cài nhanh](#cài-nhanh) · [Dựng workspace dự án mới](#dựng-workspace-cho-dự-án-mới) · [Script chạy service + log](#chạy-service-và-ghi-log) ·
 [Quy trình làm task](#quy-trình-làm-một-task-với-task) · [Bảng tra nhanh](#bảng-tra-nhanh) · [Luật, skill, memory](#luật-skill-memory--ghi-gì-ở-đâu) ·
 [Chặn lộ thông tin](#chặn-lộ-thông-tin-khi-đóng-góp)
 
 ---
+
+## Hệ điều hành hỗ trợ
+
+**v0.1 chỉ hỗ trợ Ubuntu** — đã kiểm trên **Ubuntu 20.04 LTS, phiên X11** (bash 5, jq, whiptail).
+
+| Hệ điều hành | Trạng thái |
+|---|---|
+| Ubuntu (X11) | ✅ hỗ trợ, đã kiểm |
+| Distro Linux khác | ⚠️ có thể chạy, chưa kiểm — gặp lỗi xin mở issue kèm output |
+| Ubuntu dùng Wayland | ⚠️ luật, skill, đa số script chạy được; phần UI dự phòng (`ui.sh`, xdotool) cần X11 (chọn "Ubuntu on Xorg" lúc đăng nhập) |
+| macOS | ⏳ sẽ làm sau — luật và skill đã dùng được; `safe-run.sh` (systemd) và `ui.sh` (xdotool) cần bản thay thế |
+| Windows (WSL) | ⏳ sẽ làm sau |
+
+`./install.sh --version` in phiên bản đang cài; trình cài sẽ cảnh báo khi chạy trên hệ chưa kiểm.
 
 ## Cài nhanh
 
