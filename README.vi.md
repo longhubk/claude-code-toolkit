@@ -12,6 +12,17 @@ lint đúng như CI trước khi push, không bao giờ làm lộ secret, test t
 > (Vietnamese, English, or type any language), done. `./install.sh --uninstall` reverts everything.
 > Rules and skills are written in Vietnamese; Claude follows them and replies in the language you chose. MIT licensed.
 
+### Số đo thật, không phải quảng cáo
+
+| | Kết quả | Nguồn |
+|---|---|---|
+| **rtk** nén output lệnh | **82,9%** token ít hơn — tiết kiệm 50,3 triệu token qua 16.113 lệnh | `rtk gain`, 2 tháng làm việc hằng ngày |
+| **Graphify** + luật tra code của toolkit | đúng **18/18** (không graph: 17/18), **−26%** token, **−11%** tiền, 7 lượt thay vì 10 | 15 phiên chạy không giao diện trên codebase NestJS 1,9 nghìn file |
+| Luật gốc của Graphify (để so) | −50% token nhưng chỉ đúng 15,5/18 — đọc lướt nên sót | cùng benchmark |
+| Quota tuần | **~50%** gói Claude Code Pro, làm toàn thời gian trên dự án nhiều repo | trải nghiệm của tác giả |
+
+Cách đo, bảng từng lượt và giới hạn: **[docs/benchmarks.md](docs/benchmarks.md)** (tiếng Anh).
+
 **Mục lục:** [Cài nhanh](#cài-nhanh) · [Dựng workspace dự án mới](#dựng-workspace-cho-dự-án-mới) · [Script chạy service + log](#chạy-service-và-ghi-log) ·
 [Quy trình làm task](#quy-trình-làm-một-task-với-task) · [Bảng tra nhanh](#bảng-tra-nhanh) · [Luật, skill, memory](#luật-skill-memory--ghi-gì-ở-đâu) ·
 [Chặn lộ thông tin](#chặn-lộ-thông-tin-khi-đóng-góp)

@@ -10,9 +10,20 @@ workflow, lint exactly like CI before pushing, never leaking secrets, testing in
 > The rules and skills themselves are written in Vietnamese (the author's language). Claude reads them fine and **replies in the language
 > you pick at install time** — English, Vietnamese, or anything you type. MIT licensed.
 
+### Measured, not promised
+
+| | Result | Source |
+|---|---|---|
+| **rtk** output compression | **82.9%** fewer tokens — 50.3M saved over 16,113 commands | `rtk gain`, 2 months of daily work |
+| **Graphify** + toolkit search rule | **18/18** correct (vs 17/18 without a graph), **−26%** tokens, **−11%** cost, 7 turns instead of 10 | 15 headless sessions on a 1.9k-file NestJS codebase |
+| Graphify's stock rule (for comparison) | −50% tokens but only 15.5/18 — skims and misses details | same benchmark |
+| Weekly quota | **~50%** of Claude Code Pro, working full-time on a multi-repo project | author's observation |
+
+Full method, per-run tables and limits: **[docs/benchmarks.md](docs/benchmarks.md)**.
+
 **Contents:** [Quick start](#quick-start) · [New project workspace](#set-up-a-workspace-for-a-new-project) · [Service scripts + logs](#run-services-and-keep-logs) ·
 [Task workflow](#the-task-workflow) · [Cheat sheet](#cheat-sheet) · [Rules, skills, memory](#rules-skills-memory--what-goes-where) ·
-[Leak protection](#leak-protection-for-contributors)
+[Leak protection](#leak-protection-for-contributors) · [Benchmarks](docs/benchmarks.md)
 
 ---
 

@@ -78,8 +78,8 @@
     <g transform="translate(298,0)">
       <rect class="card" x="0" y="0" width="276" height="140" rx="16" stroke="#60a5fa"/>
       <text class="num" x="22" y="58" fill="#60a5fa">−11%</text>
-      <text class="lbl" x="22" y="88">code search via Graphify</text>
-      <text class="note" x="22" y="112">vs plain grep · 18/18 answers correct</text>
+      <text class="lbl" x="22" y="88">cost on code questions</text>
+      <text class="note" x="22" y="112">Graphify + toolkit rule · 18/18 correct</text>
     </g>
     <g transform="translate(596,0)">
       <rect class="card" x="0" y="0" width="276" height="140" rx="16" stroke="#f59e0b"/>
