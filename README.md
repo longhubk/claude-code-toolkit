@@ -1,5 +1,7 @@
 # claude-code-toolkit
 
+### ✨ Edit once. Every Claude gets smarter.
+
 ![claude-code-toolkit: ticket workflow and measured token savings](assets/banner.svg)
 
 **English** · [Tiếng Việt](README.vi.md)

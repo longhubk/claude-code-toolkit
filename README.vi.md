@@ -1,5 +1,7 @@
 # claude-code-toolkit
 
+### ✨ Sửa một lần, Claude nào cũng giỏi lên.
+
 ![claude-code-toolkit: quy trình làm ticket và số token tiết kiệm được](assets/banner.svg)
 
 **Tiếng Việt** · [English](README.md)
