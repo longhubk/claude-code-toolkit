@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git branch:*)",
+      "Bash(git show:*)",
+      "Bash(ls:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(sed -n:*)",
+      "Bash(wc:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(jq:*)",
+      "Bash(docker ps:*)",
+      "Read(./docs/**)",
+      "Write(./docs/**)",
+      "Edit(./docs/**)"
+    ],
+    "deny": [
+      "Read(./secrets/**)",
+      "Edit(./secrets/**)",
+      "Write(./secrets/**)",
+      "Edit(./**/.env*)",
+      "Write(./**/.env*)",
+      "Read(./**/.npmrc)",
+      "Read(./**/.yarnrc)",
+      "Read(./**/package-lock.json)",
+      "Bash(git push:*)",
+      "Bash(docker compose down -v:*)",
+      "Bash(docker volume rm:*)",
+      "Bash(npm install:*)",
+      "Bash(npm i:*)",
+      "Bash(yarn add:*)"
+    ]
+  }
+}

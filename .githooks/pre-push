@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Chặn push nếu repo chứa từ trong danh sách từ cấm (tên công ty, client, người, mã ticket…).
+# Danh sách nằm NGOÀI repo: $TOOLKIT_BLOCKLIST (mặc định ~/.claude/toolkit-blocklist.txt).
+# Bật cho bản clone: git config core.hooksPath .githooks
+. "$(dirname "$0")/_blocklist.sh"
+bl_ready pre-push || exit 0
+hits=$(git grep -inIE -f "$BL" $(git rev-list --all) 2>/dev/null | wc -l)
+if [ "$hits" -ne 0 ]; then
+  echo "[pre-push] CHẶN: $hits dòng chứa từ cấm. Xem: git grep -inIE -f \"$BL\" \$(git rev-list --all)" >&2
+  exit 1
+fi
+echo "[pre-push] sạch: 0 dòng chứa từ cấm." >&2

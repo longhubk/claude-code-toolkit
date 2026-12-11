@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Chặn commit nếu phần THÊM MỚI (dòng +) hoặc tên file trong lần commit chứa từ cấm.
+. "$(dirname "$0")/_blocklist.sh"
+bl_ready pre-commit || exit 0
+who=$(git var GIT_AUTHOR_IDENT; git var GIT_COMMITTER_IDENT)
+if printf '%s\n' "$who" | grep -qiE -f "$BL"; then
+  echo "[pre-commit] CHẶN: tên / email người commit chứa từ cấm: $(git var GIT_AUTHOR_IDENT | sed 's/ [0-9].*//')" >&2
+  echo "Đặt danh tính riêng cho repo này: git config user.email <email cá nhân>" >&2
+  exit 1
+fi
+hits=$( { git diff --cached -U0 --no-color | grep -E '^\+' | grep -v '^+++'; git diff --cached --name-only; } | grep -inE -f "$BL" )
+if [ -n "$hits" ]; then
+  echo "[pre-commit] CHẶN: phần sắp commit chứa từ cấm:" >&2
+  printf '%s\n' "$hits" | cut -c1-160 | head -20 >&2
+  echo "Thay bằng ví dụ trung tính (<client>, PROJ-123, my-api) rồi commit lại." >&2
+  exit 1
+fi

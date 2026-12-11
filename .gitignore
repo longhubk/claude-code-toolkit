@@ -1,0 +1,5 @@
+# dữ liệu chạy của tool — không bao giờ đẩy
+node_modules/
+*.log
+*.bak
+.env*

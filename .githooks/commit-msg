@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Chặn commit nếu message chứa từ cấm.
+. "$(dirname "$0")/_blocklist.sh"
+bl_ready commit-msg || exit 0
+hits=$(grep -v '^#' "$1" | grep -inE -f "$BL")
+if [ -n "$hits" ]; then
+  echo "[commit-msg] CHẶN: message chứa từ cấm:" >&2; printf '%s\n' "$hits" >&2; exit 1
+fi
