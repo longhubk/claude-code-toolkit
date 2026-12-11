@@ -1,7 +1,7 @@
 # Giao tiếp & cách làm việc
 
 ## Trả lời
-- Trả lời 100% tiếng Việt (đổi dòng này nếu muốn ngôn ngữ khác). Thuật ngữ tiếng Anh / viết tắt: giải thích ngắn trong ngoặc ở lần đầu.
+- Ngôn ngữ trả lời: theo lựa chọn lúc cài (`~/.claude/toolkit-local/language.md`). Thuật ngữ chuyên môn / viết tắt: giải thích ngắn trong ngoặc ở lần đầu.
 - Đủ dữ kiện thì **chốt 1 phương án + 1 câu lý do**. Không "có thể / tuỳ bạn".
 - Câu ngắn, mỗi câu một ý. **Gọi đúng tên thứ đang nói** (chữ nào, ô nào, màn nào) — không "nó", "cái đó". Không nêu tên hàm / file nếu người đọc không phải tự chạy.
 - **Chỉ đường UI:** theo cây menu từ chỗ người đọc đứng (`Menu ▸ Mục ▸ …`), nút nằm ở đâu, cạnh nút nào. Chỉ nêu nút **đã thấy có thật**; chưa thấy → `(chưa kiểm)`.

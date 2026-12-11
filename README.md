@@ -2,8 +2,10 @@
 
 Bộ luật, skill và script để Claude Code làm việc **gọn token, đúng quy trình, an toàn với secret** — cài được ở mọi máy, mọi dự án.
 
-> *English: rules, skills and helper scripts for Claude Code (concise output, ticket workflow `/task`, CI-exact lint, secret safety,
-> real-browser UI testing, token-saving tools). Run `./install.sh`, tick what you want, done. `./install.sh --uninstall` reverts everything.*
+> **English:** rules, skills and helper scripts for Claude Code — concise output, a `/task` ticket workflow, CI-exact lint before push,
+> secret safety, real-browser UI testing, token-saving tools. Run `./install.sh`, tick what you want, **pick your reply language**
+> (Vietnamese, English, or type any language), done. `./install.sh --uninstall` reverts everything.
+> Rules and skills are written in Vietnamese; Claude follows them and replies in the language you chose. MIT licensed.
 
 ## Cài đặt
 
@@ -13,7 +15,9 @@ cd ~/claude-code-toolkit
 ./install.sh                         # bảng tick chọn: ↑↓ di chuyển · Space tick/bỏ · Enter cài
 ```
 
-Không muốn bảng chọn: `./install.sh --yes` (cài mặc định) hoặc `./install.sh --only rules-core,task`.
+Sau bảng tick là câu hỏi **ngôn ngữ trả lời**: Tiếng Việt / English / Khác (gõ tên ngôn ngữ, vd `日本語`).
+Không muốn bảng chọn: `./install.sh --yes --lang en` (mặc định `vi`) hoặc `./install.sh --only rules-core,task --lang vi`.
+Ngôn ngữ được ghi vào `~/.claude/toolkit-local/language.md` — ở máy, ngoài repo; đổi thì chạy lại `install.sh`.
 Xem trước sẽ làm gì: thêm `--dry-run`.
 
 Mở phiên Claude Code mới là có hiệu lực.
@@ -102,3 +106,7 @@ vì chính nó chứa tên công ty / khách / người cần giấu. Hook chỉ
 ```
 
 Script chỉ in ra; duyệt rồi tự thêm dòng vào danh sách. Repo này chỉ chứa phần chung.
+
+## Giấy phép
+
+MIT — xem [LICENSE](LICENSE).

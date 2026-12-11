@@ -4,6 +4,7 @@
 #   ./install.sh                      bảng tick chọn (whiptail), cài vào ~/.claude
 #   ./install.sh --yes                cài theo mặc định, không hỏi
 #   ./install.sh --only rules-core,task
+#   ./install.sh --lang en            ngôn ngữ Claude trả lời: vi | en | tên ngôn ngữ bất kỳ (vd "日本語")
 #   ./install.sh --project <dir>      chép khuôn lớp riêng (CLAUDE.md, .claude/task-config.md, settings, docs/templates) vào 1 dự án
 #   ./install.sh --uninstall          gỡ đúng những gì toolkit đã cài ở ~/.claude, trả lại file cũ
 #   ./install.sh --uninstall --project <dir>
@@ -37,17 +38,18 @@ SKILLS_rules_eng="local-stack ci-lint-ship hand-over-commands investigate"
 TASK_SKILLS="task task-intake task-implement task-ui-test task-api-test task-review task-ship"
 TASK_COMMANDS="bug env-check handoff task-start"
 
-DRY=0; YES=0; ONLY=""; MODE=install; PROJECT=""
+DRY=0; YES=0; ONLY=""; MODE=install; PROJECT=""; LANGSEL=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run) DRY=1 ;;
     --yes|-y) YES=1 ;;
     --only) ONLY="$2"; shift ;;
+    --lang) LANGSEL="$2"; shift ;;
     --project) PROJECT="$(readlink -f "$2")"; shift ;;
     --uninstall) MODE=uninstall ;;
     --list) MODE=list ;;
     --dev) MODE=dev ;;
-    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
     *) echo "tham số lạ: $1" >&2; exit 2 ;;
   esac
   shift
@@ -104,6 +106,35 @@ pick() {
     --checklist "Space: tick/bỏ tick · Enter: cài · Esc: thoát" 20 100 ${#COMPONENTS[@]} "${args[@]}" 3>&1 1>&2 2>&3 | tr '\n' ' '
 }
 
+pick_lang() {
+  if [ -n "$LANGSEL" ]; then printf '%s' "$LANGSEL"; return 0; fi
+  if [ "$YES" = 1 ] || [ -n "$ONLY" ] || ! need whiptail || [ ! -t 0 ]; then printf vi; return 0; fi
+  local c
+  c=$(whiptail --title "claude-code-toolkit" --menu "Claude trả lời bằng ngôn ngữ nào? / Reply language?" 14 70 3 \
+      vi "Tiếng Việt" en "English" other "Khác / Other (gõ tên / type it)" 3>&1 1>&2 2>&3) || c=vi
+  if [ "$c" = other ]; then
+    c=$(whiptail --inputbox "Tên ngôn ngữ / Language name (vd: 日本語, Français):" 10 70 3>&1 1>&2 2>&3) || c=vi
+    [ -n "$c" ] || c=vi
+  fi
+  printf '%s' "$c"
+}
+
+write_lang() { # $1 = vi | en | tên ngôn ngữ
+  local f="$CL/toolkit-local/language.md" body
+  case "$1" in
+    vi) body="# Ngôn ngữ trả lời
+Trả lời 100% bằng tiếng Việt. Thuật ngữ tiếng Anh / viết tắt: giải thích ngắn trong ngoặc ở lần đầu dùng." ;;
+    en) body="# Reply language
+Always reply in English. The toolkit rules are written in Vietnamese — follow them, but answer in English." ;;
+    *) body="# Reply language
+Always reply in $1. The toolkit rules are written in Vietnamese — follow them, but answer in $1.
+Explain technical terms and abbreviations briefly in parentheses the first time you use them." ;;
+  esac
+  say "  ngôn ngữ trả lời: $1 → ${f#"$CL"/}"
+  [ "$DRY" = 1 ] || { mkdir -p "$(dirname "$f")"; printf '%s\n' "$body" >"$f"; }
+  manifest "file	$f"
+}
+
 check_deps() {
   local miss=()
   need jq || miss+=("jq (bắt buộc)")
@@ -130,7 +161,8 @@ install_global() {
   manifest "selected	$sel"
   link "$REPO" "$CL/toolkit"
 
-  local imports="" id var
+  local lang; lang=$(pick_lang); write_lang "$lang"
+  local imports="@toolkit-local/language.md"$'\n' id var
   for id in $sel; do
     var="RULES_${id//-/_}"
     for r in ${!var:-}; do imports+="@toolkit/rules/$r.md"$'\n'; done
@@ -189,6 +221,8 @@ uninstall_global() {
       prefs)
         local keys; keys=$(jq -r 'keys|join(" ")' "$REPO/settings/prefs.json")
         settings_edit "(\"$keys\"|split(\" \")) as \$ks | (with_entries(select(.key as \$x | \$ks|index(\$x)|not))) + $a"; say "  trả lại tuỳ chọn cũ" ;;
+      file)
+        run rm -f "$a"; rmdir "$(dirname "$a")" 2>/dev/null || true; say "  xoá ${a#"$CL"/}" ;;
       mcp)
         [ "$b" = added ] && { run claude mcp remove -s user "$a" || true; say "  gỡ MCP $a"; } ;;
     esac
