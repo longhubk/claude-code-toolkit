@@ -14,13 +14,15 @@ description: Nhận một ticket và chốt phạm vi trước khi code — kéo
    Không có → làm theo bước 0 của skill `task`.
 2. **Xác định**: khách / tenant / sản phẩm bị ảnh hưởng, repo (bảng Repo trong task-config), **nhánh gốc thật**
    (kiểm `git merge-base` với các nhánh gốc, đừng mặc định `main`/`dev`). Đọc **1** file rules của repo đó.
-3. **Hiện trạng trong code**: `rg` đúng từ khoá của ticket (mã, tên field, tên màn) → đọc đoạn liên quan bằng `sed -n`.
+3. **Tài liệu yêu cầu**: `rg -l <từ khoá ticket> docs/srs` (SRS, spec, câu trả lời Q&A đã chốt) → đọc đúng đoạn liên quan.
+   SRS / Q&A đã chốt nói khác ticket → ghi vào Câu hỏi, trích nguyên văn + đường dẫn.
+4. **Hiện trạng trong code**: `rg` đúng từ khoá của ticket (mã, tên field, tên màn) → đọc đoạn liên quan bằng `sed -n`.
    Không đọc cả file lớn. Logic nằm trong package → tìm cả trong `node_modules/<package>`.
-4. **Câu hỏi**: chỉ hỏi cái code / ticket không trả lời được. Mỗi câu kèm **phương án mặc định** (làm theo nếu chưa có trả lời)
+5. **Câu hỏi**: chỉ hỏi cái code / ticket không trả lời được. Mỗi câu kèm **phương án mặc định** (làm theo nếu chưa có trả lời)
    + chi phí sửa nếu đoán sai. Cột Câu hỏi + Mặc định viết theo ngôn ngữ trong task-config (copy gửi người được ngay).
-5. **Ghi `notes.md`** trong thư mục task theo khuôn `~/.claude/skills/task/notes-template.md` (không hỏi lại):
+6. **Ghi `notes.md`** trong thư mục task theo khuôn `~/.claude/skills/task/notes-template.md` (không hỏi lại):
    Tóm tắt, bảng Câu hỏi (có cột "Mặc định nếu chưa trả lời"), dòng `1 · Nhận task` = ✅, `📍 Đang ở đâu`, 1 dòng Nhật ký.
-6. **Trả lời chat** ≤6 dòng: link `notes.md` + tin nhắn hỏi người (nếu có), ≤8 dòng, 1–3 câu.
+7. **Trả lời chat** ≤6 dòng: link `notes.md` + tin nhắn hỏi người (nếu có), ≤8 dòng, 1–3 câu.
 
 ## Khi user dán câu trả lời (ảnh / chat)
 Ghi ngay vào đúng dòng của bảng Câu hỏi: cột Trả lời = ngày giờ · người · nguyên văn, Trạng thái ⏳ → ✅.

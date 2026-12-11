@@ -5,7 +5,7 @@
 #   ./install.sh --yes                cài theo mặc định, không hỏi
 #   ./install.sh --only rules-core,task
 #   ./install.sh --lang en            ngôn ngữ Claude trả lời: vi | en | tên ngôn ngữ bất kỳ (vd "日本語")
-#   ./install.sh --project <dir>      chép khuôn lớp riêng (CLAUDE.md, .claude/task-config.md, settings, docs/templates) vào 1 dự án
+#   ./install.sh --project <dir>      dựng workspace dự án: bảng tick (CLAUDE.md, AGENTS.md, .claude/, docs/, scripts/, logs/, .gitignore, secrets/, infra/)
 #   ./install.sh --uninstall          gỡ đúng những gì toolkit đã cài ở ~/.claude, trả lại file cũ
 #   ./install.sh --uninstall --project <dir>
 #   ./install.sh --list               liệt kê thành phần
@@ -25,7 +25,7 @@ COMPONENTS=(
   "rules-core|ON|Luật trả lời ngắn, xin phép trước khi ghi file, giao tiếp"
   "rules-eng|ON|Luật security, token, code/git/CI, tài liệu, service local, điều tra + 4 skill chi tiết"
   "rtk|ON|RTK: luật + hook nén output lệnh (cần cài rtk)"
-  "task|ON|Chuỗi skill /task + lệnh /bug /env-check /handoff /task-start"
+  "task|ON|Chuỗi skill /task + lệnh /bug /env-check /handoff"
   "graphify|ON|Luật tra code bằng Graphify (cần cài graphify)"
   "chrome-mcp|OFF|MCP chrome-devtools (Chrome cổng 9222)"
   "prefs|OFF|Tuỳ chọn cá nhân: model, effort, theme (ghi đè settings)"
@@ -36,7 +36,7 @@ RULES_rtk="rtk"
 RULES_graphify="code-search"
 SKILLS_rules_eng="local-stack ci-lint-ship hand-over-commands investigate"
 TASK_SKILLS="task task-intake task-implement task-ui-test task-api-test task-review task-ship"
-TASK_COMMANDS="bug env-check handoff task-start"
+TASK_COMMANDS="bug env-check handoff"
 
 DRY=0; YES=0; ONLY=""; MODE=install; PROJECT=""; LANGSEL=""
 while [ $# -gt 0 ]; do
@@ -231,29 +231,85 @@ uninstall_global() {
   [ -n "$quiet" ] || say "Đã gỡ. Backup file cũ (nếu có) vẫn ở $BAKROOT/."
 }
 
-# ---------- lớp riêng của dự án ----------
+# ---------- lớp riêng của dự án (workspace) ----------
+# id | mặc định | mô tả
+PCOMPONENTS=(
+  "base|ON|CLAUDE.md + .claude/settings.json + .claude/task-config.md (lớp riêng)"
+  "agents|ON|AGENTS.md — bản rút gọn cho AI khác (Cursor, Codex, Copilot)"
+  "docs|ON|docs/tasks, docs/srs, docs/research, docs/handoffs"
+  "scripts|ON|scripts/ + example-up.sh (mẫu chạy service có ghi log)"
+  "logs|ON|logs/ — log của service (run-logged.sh ghi, log-grep.sh đọc)"
+  "gitignore|ON|.gitignore — chặn secret, .env, log, dump DB, repo con"
+  "secrets|OFF|secrets/ (quyền 700) — chỉ khi khách giao credential"
+  "infra|OFF|infra/compose/ + README — DB / cache local bằng docker compose"
+)
+PM=""
+pfile() { # $1 = đường dẫn trong project/ của toolkit
+  local src="$REPO/project/$1" dst="$PROJECT/$1"
+  if [ -e "$dst" ]; then say "  giữ nguyên (đã có): $1"; return; fi
+  run mkdir -p "$(dirname "$dst")"; run cp -p "$src" "$dst"; say "  tạo $1"
+  [ "$DRY" = 1 ] || printf 'file\t%s\t%s\n' "$dst" "$(sha1sum <"$dst" | cut -d' ' -f1)" >>"$PM"
+}
+pdir() { # $1 = thư mục; $2 = mode (tuỳ chọn)
+  local dst="$PROJECT/$1"
+  if [ -d "$dst" ]; then say "  giữ nguyên (đã có): $1/"; return; fi
+  run mkdir -p ${2:+-m "$2"} "$dst"; say "  tạo $1/"
+  [ "$DRY" = 1 ] || printf 'dir\t%s\t-\n' "$dst" >>"$PM"
+}
+
+pick_project() {
+  if [ -n "$ONLY" ]; then printf '%s\n' "${ONLY//,/ }"; return 0; fi
+  if [ "$YES" = 1 ] || ! need whiptail || [ ! -t 0 ]; then
+    for c in "${PCOMPONENTS[@]}"; do IFS='|' read -r id def _ <<<"$c"; if [ "$def" = ON ]; then printf '%s ' "$id"; fi; done; return 0
+  fi
+  local args=()
+  for c in "${PCOMPONENTS[@]}"; do IFS='|' read -r id def desc <<<"$c"; args+=("$id" "$desc" "$def"); done
+  whiptail --title "claude-code-toolkit — workspace $(basename "$PROJECT")" --separate-output \
+    --checklist "Space: tick/bỏ tick · Enter: tạo · Esc: thoát" 20 100 ${#PCOMPONENTS[@]} "${args[@]}" 3>&1 1>&2 2>&3 | tr '\n' ' '
+}
+
 install_project() {
-  local d="$PROJECT" m="$PROJECT/.claude/.toolkit-manifest" f src dst
-  [ -d "$d" ] || { say "Không có thư mục $d"; exit 2; }
-  run mkdir -p "$d/.claude"
-  while IFS= read -r src; do
-    f="${src#"$REPO/project/"}"; dst="$d/$f"
-    if [ -e "$dst" ]; then say "  giữ nguyên (đã có): $f"; continue; fi
-    run mkdir -p "$(dirname "$dst")"; run cp "$src" "$dst"; say "  tạo $f"
-    [ "$DRY" = 1 ] || printf 'file\t%s\t%s\n' "$dst" "$(sha1sum <"$dst" | cut -d' ' -f1)" >>"$m"
-  done < <(find "$REPO/project" -type f | sort)
-  say "Điền phần … trong CLAUDE.md và .claude/task-config.md của dự án. Gỡ: $REPO/install.sh --uninstall --project $d"
+  [ -d "$PROJECT" ] || { say "Không có thư mục $PROJECT"; exit 2; }
+  PM="$PROJECT/.claude/.toolkit-manifest"
+  local sel; sel=$(pick_project); [ -n "${sel// /}" ] || { say "Không chọn gì."; exit 0; }
+  say "Dựng workspace $PROJECT: $sel"; [ "$DRY" = 1 ] && say "(dry-run: chỉ in, không ghi gì)"
+  run mkdir -p "$PROJECT/.claude"
+  for id in $sel; do
+    case "$id" in
+      base)
+        local fresh=0; [ -e "$PROJECT/.claude/settings.json" ] || fresh=1
+        pfile CLAUDE.md; pfile .claude/settings.json; pfile .claude/task-config.md
+        if [ "$fresh" = 1 ] && [ "$DRY" = 0 ]; then   # log của workspace: đặt LOG_GREP_DIR tuyệt đối cho phiên Claude
+          local t; t=$(mktemp); jq --arg d "$PROJECT/logs" '.env = ((.env // {}) + {LOG_GREP_DIR: $d})' "$PROJECT/.claude/settings.json" >"$t" \
+            && cat "$t" >"$PROJECT/.claude/settings.json"; rm -f "$t"
+          sed -i "s#^file\t$PROJECT/.claude/settings.json\t.*#file\t$PROJECT/.claude/settings.json\t$(sha1sum <"$PROJECT/.claude/settings.json" | cut -d' ' -f1)#" "$PM"
+        fi ;;
+      agents) pfile AGENTS.md ;;
+      docs) for d in tasks srs research handoffs; do pdir "docs/$d"; done ;;
+      scripts) pdir scripts; pfile scripts/example-up.sh ;;
+      logs) pdir logs ;;
+      gitignore) pfile .gitignore ;;
+      secrets) pdir secrets 700 ;;
+      infra) pdir infra/compose; pfile infra/README.md ;;
+    esac
+  done
+  say "Xong. Điền phần … trong CLAUDE.md và .claude/task-config.md. Gỡ: $REPO/install.sh --uninstall --project $PROJECT"
 }
 
 uninstall_project() {
   local m="$PROJECT/.claude/.toolkit-manifest" kind f sum
-  [ -f "$m" ] || { say "Dự án chưa cài lớp riêng (không có $m)."; return 0; }
-  while IFS=$'\t' read -r kind f sum; do
-    [ -f "$f" ] || continue
-    if [ "$(sha1sum <"$f" | cut -d' ' -f1)" = "$sum" ]; then run rm "$f"; say "  xoá $f (chưa sửa)"
-    else say "  giữ $f (đã sửa — tự xoá nếu muốn)"; fi
-  done <"$m"
+  [ -f "$m" ] || { say "Dự án chưa dựng bằng toolkit (không có $m)."; return 0; }
+  tac "$m" | while IFS=$'\t' read -r kind f sum; do
+    case "$kind" in
+      file) [ -f "$f" ] || continue
+        if [ "$(sha1sum <"$f" | cut -d' ' -f1)" = "$sum" ]; then run rm "$f"; say "  xoá ${f#"$PROJECT"/} (chưa sửa)"
+        else say "  giữ ${f#"$PROJECT"/} (đã sửa — tự xoá nếu muốn)"; fi ;;
+      dir) if [ -d "$f" ] && [ -z "$(ls -A "$f")" ]; then run rmdir "$f"; say "  xoá ${f#"$PROJECT"/}/ (trống)"
+           elif [ -d "$f" ]; then say "  giữ ${f#"$PROJECT"/}/ (có dữ liệu)"; fi ;;
+    esac
+  done
   run rm -f "$m"
+  for d in infra docs .claude; do [ -d "$PROJECT/$d" ] && [ -z "$(ls -A "$PROJECT/$d")" ] && run rmdir "$PROJECT/$d"; done; true
 }
 
 case "$MODE" in

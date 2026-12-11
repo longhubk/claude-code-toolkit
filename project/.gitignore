@@ -1,0 +1,27 @@
+# ===== SECRET — tuyệt đối không commit =====
+secrets/
+.env
+.env.*
+!.env.example
+env*.txt
+*.npmrc
+*.yarnrc
+*.pem
+*.key
+*credential*
+
+# ===== Repo code + toolkit (clone riêng, có .git riêng) =====
+claude-code-toolkit/
+# my-api/
+# my-web/
+
+# ===== Chạy local =====
+logs/
+node_modules/
+*.log
+.claude/settings.local.json
+.claude/.toolkit-manifest
+
+# ===== Dump DB của khách (có dữ liệu thật) =====
+*.bson.gz
+*dump*.zip
