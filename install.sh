@@ -28,6 +28,7 @@ COMPONENTS=(
   "rtk|ON|RTK: luật + hook nén output lệnh (cần cài rtk)"
   "task|ON|Chuỗi skill /task + lệnh /bug /env-check /handoff"
   "graphify|ON|Luật tra code bằng Graphify (cần cài graphify)"
+  "brainstorm|ON|Skill brainstorming → writing-plans (từ obra/superpowers): hỏi rõ ý định, chốt design, rồi lập kế hoạch"
   "chrome-mcp|OFF|MCP chrome-devtools (Chrome cổng 9222)"
   "prefs|OFF|Tuỳ chọn cá nhân: model, effort, theme (ghi đè settings)"
 )
@@ -36,6 +37,7 @@ RULES_rules_eng="security token-discipline code-git-ci docs local-services inves
 RULES_rtk="rtk"
 RULES_graphify="code-search"
 SKILLS_rules_eng="local-stack ci-lint-ship hand-over-commands investigate"
+SKILLS_brainstorm="brainstorming writing-plans"
 TASK_SKILLS="task task-intake task-implement task-ui-test task-api-test task-review task-ship"
 TASK_COMMANDS="bug env-check handoff"
 

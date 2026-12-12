@@ -81,6 +81,7 @@ File cũ bị thay lúc cài nằm ở `~/.claude/.toolkit-backup/<giờ cài>/`
 | `rtk` | ✅ | [rtk](https://github.com/rtk-ai/rtk): hook tự nén output lệnh (giảm 60–90% token) |
 | `task` | ✅ | Chuỗi skill `/task <KEY>` + lệnh `/bug`, `/env-check`, `/handoff` |
 | `graphify` | ✅ | Tra code bằng graph (Graphify) trước khi grep |
+| `brainstorm` | ✅ | Skill `brainstorming` → `writing-plans` (chỉnh từ [obra/superpowers](https://github.com/obra/superpowers), MIT): hỏi rõ ý định từng câu, so 2–3 hướng làm, chốt design vào `docs/specs/`, rồi lập kế hoạch từng bước vào `docs/plans/` |
 | `chrome-mcp` | ⬜ | MCP chrome-devtools nối Chrome cổng 9222 |
 | `prefs` | ⬜ | Tuỳ chọn cá nhân: model, effort, theme (gỡ thì trả lại giá trị cũ) |
 

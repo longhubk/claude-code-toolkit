@@ -80,6 +80,7 @@ Files replaced during install are kept in `~/.claude/.toolkit-backup/<install ti
 | `rtk` | ✅ | [rtk](https://github.com/rtk-ai/rtk): a hook that compresses command output (60–90% fewer tokens) |
 | `task` | ✅ | The `/task <KEY>` skill chain + `/bug`, `/env-check`, `/handoff` commands |
 | `graphify` | ✅ | Search code through a graph (Graphify) before grepping |
+| `brainstorm` | ✅ | `brainstorming` → `writing-plans` skills (adapted from [obra/superpowers](https://github.com/obra/superpowers), MIT): clarify intent one question at a time, compare 2–3 approaches, approved design doc in `docs/specs/`, then a task-by-task plan in `docs/plans/` |
 | `chrome-mcp` | ⬜ | chrome-devtools MCP connected to Chrome on port 9222 |
 | `prefs` | ⬜ | Personal preferences: model, effort, theme (restored on uninstall) |
 
